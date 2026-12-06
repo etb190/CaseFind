@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { useRouter } from '../context/RouterContext';
 import { fetchSearch, fetchCourts, fetchFeatures } from '../services/api';
+import { makeSearchKey, getCachedSearch, putSearchCache, saveScrollPos, restoreScrollPos } from '../services/searchCache';
 import { SearchResponse, SearchResultItem, CourtOption } from '../types';
 import { CourtSelect, ScopeSelect, COURT_TYPE_LABELS, SearchScope } from '../components/Filters';
 import { Search, ChevronLeft, ChevronRight, AlertCircle, RefreshCw, Scale, ArrowUpRight, Sparkles } from 'lucide-react';
@@ -40,6 +41,10 @@ export const SearchPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // Concept mode = Nemotron AI filtering on top of broad keyword candidates.
+  // Falls back to keyword mode when the feature is off or the query is empty.
+  const isConcept = searchMode === 'concept' && semanticSupported && !!q.trim();
+
   // Sync state with URL query parameters
   useEffect(() => {
     setInputQuery(q);
@@ -78,12 +83,38 @@ export const SearchPage: React.FC = () => {
     };
   }, []);
 
-  // Fetch search results
+  // Cache key for the current result set (used for back-navigation restore).
+  const cacheKeyFor = useCallback(
+    (concept: boolean) =>
+      makeSearchKey(
+        {
+          q,
+          scope: scopeParam,
+          court_type: courtTypeParam,
+          year_from: yearFromParam,
+          year_to: yearToParam,
+          page: pageParam,
+        },
+        concept
+      ),
+    [q, scopeParam, courtTypeParam, yearFromParam, yearToParam, pageParam]
+  );
+
+  // Fetch search results: cached results render instantly (no fetch, no
+  // skeleton) so going Back from a case page shows exactly what was on screen.
   const loadResults = useCallback(() => {
+    const key = cacheKeyFor(isConcept);
+    const cached = getCachedSearch(key);
+    if (cached) {
+      setError(null);
+      setData(cached);
+      setIsLoading(false);
+      restoreScrollPos(key);
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
-
-    const isConcept = searchMode === 'concept' && semanticSupported;
 
     fetchSearch(
       {
@@ -97,6 +128,7 @@ export const SearchPage: React.FC = () => {
       isConcept
     )
       .then((res) => {
+        putSearchCache(key, res);
         setData(res);
         setIsLoading(false);
       })
@@ -107,11 +139,17 @@ export const SearchPage: React.FC = () => {
         setError(err.message || "Couldn't reach the server. Try again.");
         setIsLoading(false);
       });
-  }, [q, scopeParam, courtTypeParam, yearFromParam, yearToParam, pageParam, searchMode, semanticSupported]);
+  }, [q, scopeParam, courtTypeParam, yearFromParam, yearToParam, pageParam, isConcept, cacheKeyFor]);
 
   useEffect(() => {
     loadResults();
   }, [loadResults]);
+
+  // Open a case: remember scroll position so Back restores the exact spot.
+  const openCase = (id: string | number) => {
+    saveScrollPos(cacheKeyFor(isConcept));
+    navigate(`/case/${encodeURIComponent(String(id))}`);
+  };
 
   // Update URL search params
   const updateSearchUrl = (updates: {
@@ -219,7 +257,11 @@ export const SearchPage: React.FC = () => {
                 type="text"
                 value={inputQuery}
                 onChange={(e) => setInputQuery(e.target.value)}
-                placeholder="Search by case name or citation, e.g. Miranda v. Arizona or 410 U.S. 113"
+                placeholder={
+                  searchMode === 'concept' && semanticSupported
+                    ? 'Describe a legal concept, e.g. "there is no standing absent injury"'
+                    : 'Search by case name or citation, e.g. Miranda v. Arizona or 410 U.S. 113'
+                }
                 className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50/50 dark:bg-stone-800/50 text-stone-900 dark:text-stone-100 text-sm font-interface placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-400/20 focus:border-stone-400"
               />
             </div>
@@ -328,7 +370,11 @@ export const SearchPage: React.FC = () => {
         <div className="flex items-center justify-between mb-4">
           <div className="text-sm text-stone-600 dark:text-stone-400 font-interface">
             {isLoading ? (
-              <span>Searching federal opinions...</span>
+              <span>
+                {isConcept
+                  ? 'Harvesting candidates and filtering with Nemotron AI…'
+                  : 'Searching federal opinions...'}
+              </span>
             ) : data ? (
               <span>
                 {isBrowsingAll ? (
@@ -341,10 +387,23 @@ export const SearchPage: React.FC = () => {
                     (Page {data.page} of {totalPages})
                   </span>
                 )}
+                {data.ai_filtered && data.model && (
+                  <span className="ml-2 inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-medium">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    AI-filtered by {data.model.replace('nvidia/', '')}
+                  </span>
+                )}
               </span>
             ) : null}
           </div>
         </div>
+
+        {/* Concept search notice (e.g. AI filter unavailable - keyword fallback) */}
+        {!isLoading && !error && data?.note && (
+          <div className="mb-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-interface p-2.5 rounded-lg">
+            {data.note}
+          </div>
+        )}
 
         {/* Loading State Skeleton */}
         {isLoading && (
@@ -391,10 +450,12 @@ export const SearchPage: React.FC = () => {
               <Scale className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-semibold text-stone-900 dark:text-stone-100 font-interface mb-1">
-              No federal court opinions found
+              {isConcept ? 'No opinions matched this concept' : 'No federal court opinions found'}
             </h3>
             <p className="text-sm text-stone-500 dark:text-stone-400 max-w-md mx-auto font-interface mb-4">
-              We couldn&apos;t find any opinions matching your search criteria. Try broadening your keywords or clearing filters.
+              {isConcept
+                ? 'After AI filtering, no candidate opinion substantively addressed this concept. Try broader wording, or switch to Keyword mode to see the raw matches.'
+                : "We couldn't find any opinions matching your search criteria. Try broadening your keywords or clearing filters."}
             </p>
             {selectedCourt && (
               <p className="text-xs text-amber-700 dark:text-amber-400 font-interface mb-5 bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-lg border border-amber-200 dark:border-amber-900/40 max-w-md mx-auto">
@@ -443,7 +504,7 @@ export const SearchPage: React.FC = () => {
                     {/* Case Name Link - ID treated as opaque value */}
                     <h2 className="text-lg sm:text-xl font-semibold text-stone-900 dark:text-stone-100 group-hover:text-blue-700 dark:group-hover:text-blue-400 font-interface transition-colors mb-2">
                       <button
-                        onClick={() => navigate(`/case/${encodeURIComponent(String(c.id))}`)}
+                        onClick={() => openCase(c.id)}
                         className="text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded-sm inline-flex items-baseline gap-1"
                       >
                         <span>{c.case_name}</span>
@@ -483,6 +544,20 @@ export const SearchPage: React.FC = () => {
                           </span>
                         </>
                       )}
+                      {c.ai_score !== undefined && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400 font-medium">
+                            <Sparkles className="w-3 h-3" />
+                            AI {Math.round(c.ai_score)}/10
+                            {c.ai_verdict && (
+                              <span className="font-normal text-amber-600 dark:text-amber-500">
+                                ({c.ai_verdict})
+                              </span>
+                            )}
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     {/* Citations list */}
@@ -506,7 +581,7 @@ export const SearchPage: React.FC = () => {
                   {/* Read opinion button */}
                   <div className="hidden sm:block shrink-0">
                     <button
-                      onClick={() => navigate(`/case/${encodeURIComponent(String(c.id))}`)}
+                      onClick={() => openCase(c.id)}
                       className="px-3.5 py-1.5 text-xs font-medium font-interface rounded-lg border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
                     >
                       Read Opinion

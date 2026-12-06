@@ -16,6 +16,9 @@ const DEFAULT_HEADERS: Record<string, string> = {
   "ngrok-skip-browser-warning": "true",
 };
 const FETCH_TIMEOUT_MS = 60000;
+// Concept search harvests candidates and runs NVIDIA Nemotron batches, so it
+// legitimately takes longer than a keyword search.
+const CONCEPT_TIMEOUT_MS = 180000;
 
 function buildSearchParams(params: SearchQueryParams): string {
   const searchParams = new URLSearchParams();
@@ -68,7 +71,7 @@ export async function fetchSearch(
   const url = queryString ? (endpoint + "?" + queryString) : endpoint;
 
   try {
-    const res = await fetchWithTimeout(url);
+    const res = await fetchWithTimeout(url, isConcept ? CONCEPT_TIMEOUT_MS : FETCH_TIMEOUT_MS);
     if (!res.ok) {
       throw new Error(SERVER_ERROR_MESSAGE);
     }

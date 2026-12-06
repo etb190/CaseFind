@@ -6,12 +6,29 @@ import sqlite3
 import json
 import re
 import subprocess
+import urllib.request
+import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from flask import Flask, request, jsonify, send_from_directory
 
 app = Flask(__name__, static_folder="dist")
 
 # ngrok Auth Token (override via NGROK_AUTH_TOKEN environment variable)
 NGROK_AUTH_TOKEN = os.environ.get("NGROK_AUTH_TOKEN", "3KFi44ps2pXYBx4QavTJzyypC7q_rzRMppJXteo4SVz2ob3L")
+
+# NVIDIA Nemotron concept-search filtering (override via environment variables).
+# Concept search = broad FTS candidate harvest + LLM relevance filtering, so a
+# phrase like "there is no standing absent injury" also matches opinions that
+# express the idea in different words. NOTE: treat this key as a secret - prefer
+# setting NVIDIA_API_KEY in the environment (e.g. Kaggle Secrets) and rotating
+# it periodically.
+NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY", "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")
+NVIDIA_BASE_URL = os.environ.get("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1")
+NEMOTRON_MODEL = os.environ.get("NEMOTRON_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
+CONCEPT_MAX_CANDIDATES = int(os.environ.get("CONCEPT_MAX_CANDIDATES", "90"))
+CONCEPT_BATCH_SIZE = int(os.environ.get("CONCEPT_BATCH_SIZE", "15"))
+CONCEPT_MAX_WORKERS = int(os.environ.get("CONCEPT_MAX_WORKERS", "4"))
+CONCEPT_CACHE_TTL = int(os.environ.get("CONCEPT_CACHE_TTL", "900"))  # seconds
 
 # Path to SQLite database (checks ~/cases.db first, then ./cases.db)
 default_db = os.path.expanduser("~/cases.db") if os.path.exists(os.path.expanduser("~/cases.db")) else "cases.db"
@@ -124,8 +141,12 @@ def add_cors_headers(response):
 
 @app.route("/api/features")
 def features():
-    # Semantic search disabled for now
-    return jsonify({"semantic": False})
+    # Concept search (FTS candidates + NVIDIA Nemotron relevance filtering)
+    # is available whenever an API key is configured.
+    return jsonify({
+        "semantic": bool(NVIDIA_API_KEY),
+        "model": NEMOTRON_MODEL if NVIDIA_API_KEY else None,
+    })
 
 @app.route("/api/courts")
 def get_courts():
@@ -746,6 +767,453 @@ def search():
         }), 500
     finally:
         conn.close()
+
+# ---------------- CONCEPT SEARCH (FTS candidates + Nemotron filter) ----------------
+
+_SEM_CACHE = {}          # cache_key -> {"ts", "kept", "ai_ok", "note"}
+_SEM_LOCKS = {}
+_SEM_LOCKS_GUARD = threading.Lock()
+
+_NEMOTRON_SYSTEM_PROMPT = (
+    "You are a relevance filter for a US federal case-law search engine. "
+    "You will be given a legal CONCEPT QUERY and numbered candidate cases, each with an "
+    "excerpt of the opinion text. Decide for each case whether the opinion substantively "
+    "addresses the legal concept - including when the idea is expressed in different words "
+    "than the query. Score 0-10: 10 = squarely about the concept, 7-9 = a major holding or "
+    "repeated discussion, 4-6 = meaningful discussion of part of the concept, 1-3 = passing "
+    "mention, 0 = unrelated. Respond with ONLY a JSON array, one object per case in the "
+    'same order: [{"id": <id>, "score": <0-10>, "verdict": "highly relevant"|"relevant"|'
+    '"tangential"|"not relevant", "quote": "<=25-word excerpt copied verbatim from the case '
+    'text supporting your verdict, or empty string"}]. No other text.'
+)
+
+def _sem_lock_for(key):
+    with _SEM_LOCKS_GUARD:
+        if key not in _SEM_LOCKS:
+            _SEM_LOCKS[key] = threading.Lock()
+        return _SEM_LOCKS[key]
+
+def _nemotron_chat(user_content, timeout=120):
+    body = {
+        "model": NEMOTRON_MODEL,
+        "messages": [
+            {"role": "system", "content": _NEMOTRON_SYSTEM_PROMPT},
+            {"role": "user", "content": user_content},
+        ],
+        "temperature": 0.1,
+        "top_p": 0.9,
+        # Reasoning tokens share this budget before the JSON answer is emitted;
+        # too small a cap yields finish_reason=length with an empty body.
+        "max_tokens": 4500,
+        "stream": False,
+    }
+    req = urllib.request.Request(
+        NVIDIA_BASE_URL.rstrip("/") + "/chat/completions",
+        data=json.dumps(body).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {NVIDIA_API_KEY}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8", "replace"))
+    content = (data.get("choices") or [{}])[0].get("message", {}).get("content", "") or ""
+    # Reasoning models may inline <think> blocks; drop them before parsing.
+    content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
+    return content
+
+def _parse_verdicts(content):
+    """Extract [{id, score, verdict, quote}] from a model reply; salvage partial JSON
+    (a truncated array can still contain complete per-case objects)."""
+    text = (content or "").strip()
+    raw = []
+    m = re.search(r"\[.*\]", text, flags=re.S)
+    if m:
+        try:
+            parsed = json.loads(m.group(0))
+            if isinstance(parsed, list):
+                raw = parsed
+        except Exception:
+            raw = []
+    if not raw:
+        # Either no array brackets (truncated output) or invalid JSON - salvage
+        # the individual objects that are complete.
+        probe = m.group(0) if m else text
+        for om in re.finditer(r"\{[^{}]*\}", probe, flags=re.S):
+            try:
+                raw.append(json.loads(om.group(0)))
+            except Exception:
+                pass
+    out = []
+    for o in raw:
+        if not isinstance(o, dict):
+            continue
+        try:
+            cid = int(o.get("id"))
+        except (TypeError, ValueError):
+            continue
+        try:
+            score = float(o.get("score", 0))
+        except (TypeError, ValueError):
+            score = 0.0
+        verdict = str(o.get("verdict") or "").strip().lower()
+        if not verdict:
+            verdict = "relevant" if score >= 6 else ("tangential" if score >= 4 else "not relevant")
+        quote = str(o.get("quote") or "").strip()
+        out.append({"id": cid, "score": score, "verdict": verdict, "quote": quote})
+    return out
+
+def _concept_filter_conds(conn, ctype_col, court_col, date_col, court_type, year_from, year_to):
+    """Mirror /api/search's court/year row filters for the candidate queries."""
+    conds, params = [], []
+    court_filter = [c.strip().upper() for c in (court_type or "").split(",") if c.strip()]
+    if court_filter:
+        or_parts = []
+        if ctype_col and _CANONICAL["ok"]:
+            or_parts.extend(f"{ctype_col} = ?" for _ in court_filter)
+            params.extend(court_filter)
+        elif ctype_col:
+            appellate_tuple = "','".join(["ca1", "ca2", "ca3", "ca4", "ca5", "ca6", "ca7",
+                                          "ca8", "ca9", "ca10", "ca11", "cadc", "cafc"])
+            special_tuple = "'ccpa', 'cusx', 'cit', 'cofc', 'armfor', 'cavc', 'tax'"
+            for ct in court_filter:
+                if ct == "SCOTUS":
+                    or_parts.append(f"({ctype_col} = 'SCOTUS' OR {court_col} = 'scotus')")
+                elif ct == "F":
+                    or_parts.append(f"({ctype_col} = 'F' AND {court_col} IN ('{appellate_tuple}'))")
+                elif ct == "FD":
+                    or_parts.append(f"({ctype_col} = 'FD' OR ({ctype_col} = 'F' AND {court_col} NOT IN ('scotus', '{appellate_tuple}', {special_tuple})))")
+                elif ct == "FS":
+                    or_parts.append(f"({ctype_col} = 'FS' OR {court_col} IN ({special_tuple}))")
+                else:
+                    or_parts.append(f"{ctype_col} = ?")
+                    params.append(ct)
+        else:
+            appellate_ids = ",".join(f"'{c}'" for c in ["ca1", "ca2", "ca3", "ca4", "ca5", "ca6",
+                                                        "ca7", "ca8", "ca9", "ca10", "ca11", "cadc", "cafc"])
+            for ct in court_filter:
+                if ct == "SCOTUS":
+                    or_parts.append(f"{court_col} = 'scotus'")
+                elif ct == "F":
+                    or_parts.append(f"{court_col} IN ({appellate_ids})")
+                else:
+                    or_parts.append("1=0")
+        conds.append("(" + " OR ".join(or_parts) + ")")
+    if ctype_col and db_has_bankruptcy(conn, ctype_col):
+        conds.append(f"({ctype_col} IS NULL OR {ctype_col} <> 'FB')")
+    if year_from:
+        conds.append(f"{date_col} >= ?")
+        params.append(year_from)
+    if year_to:
+        conds.append(f"{date_col} <= ?")
+        params.append(f"{year_to}-12-31")
+    return conds, params
+
+def _concept_excerpt(text, keywords, phrase, max_chars=1300):
+    """Window of opinion text around the query phrase, else the densest keyword area."""
+    t = re.sub(r"\s+", " ", text or "").strip()
+    if not t:
+        return ""
+    low = t.lower()
+    start = 0
+    if phrase and len(phrase) > 8:
+        pos = low.find(phrase)
+        if pos >= 0:
+            start = max(0, pos - 300)
+    else:
+        hits = sorted(h for h in (low.find(k.lower()) for k in keywords if len(k) >= 4) if h >= 0)
+        if hits:
+            start = max(0, hits[0] - 200)
+    window = t[start:start + max_chars]
+    return ("… " + window) if start > 0 else window
+
+def _shape_concept_row(r, snippet, score, verdict, cite_col, cite_cnt_col, ctype_col):
+    court_str = r["court"]
+    stored_type = r["court_type"] if (ctype_col and "court_type" in r.keys()) else None
+    if stored_type:
+        stored_type = str(stored_type).upper()
+        if stored_type == "F" and (court_str or "").lower() == "scotus":
+            stored_type = "SCOTUS"
+    item = {
+        "id": r["id"],
+        "case_name": r["case_name"] or "Unknown Case",
+        "court": court_str or "Federal Court",
+        "court_type": stored_type or map_court_type(court_str),
+        "date_filed": str(r["date_filed"] or "")[:10],
+        "citations": format_citations(r["citations"] if cite_col else []),
+        "citation_count": r["citation_count"] if cite_cnt_col else 0,
+    }
+    if snippet:
+        item["snippet"] = snippet
+    if score is not None:
+        item["ai_score"] = score
+        item["ai_verdict"] = verdict
+    return item
+
+def _concept_compute(conn, q, scope, court_type, year_from, year_to):
+    """Returns (kept_items, ai_ok, note). Broad FTS passes -> Nemotron verdicts."""
+    cols = [col[1] for col in conn.execute("PRAGMA table_info(cases)").fetchall()]
+    if not cols:
+        return [], False, "Database schema unreadable."
+    name_col = "name" if "name" in cols else ("case_name" if "case_name" in cols else cols[1])
+    date_col = "date" if "date" in cols else ("date_filed" if "date_filed" in cols else "date")
+    text_col = "text" if "text" in cols else ("plain_text" if "plain_text" in cols else "content")
+    court_col = "court" if "court" in cols else "court_id"
+    cite_col = "citations" if "citations" in cols else None
+    cite_cnt_col = "citation_count" if "citation_count" in cols else None
+    ctype_col = "court_type" if "court_type" in cols else None
+
+    has_fts = False
+    fts_has_text = fts_has_name = False
+    try:
+        if conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='cases_fts'").fetchone():
+            fts_cols = [r[1] for r in conn.execute("PRAGMA table_info(cases_fts)").fetchall()]
+            fts_has_text = "text" in fts_cols
+            fts_has_name = "name" in fts_cols
+            has_fts = bool(fts_cols) and conn.execute("SELECT 1 FROM cases_fts LIMIT 1").fetchone() is not None
+    except Exception:
+        has_fts = False
+
+    clean_q = re.sub(r'[^a-zA-Z0-9\s"]', " ", q).strip()
+    words = [w for w in clean_q.split() if w]
+    if not words:
+        return [], False, "Query has no searchable words."
+
+    select_cols = [f"id, {name_col} as case_name, {court_col} as court, {date_col} as date_filed"]
+    if ctype_col:
+        select_cols.append(f"{ctype_col} as court_type")
+    if cite_col:
+        select_cols.append(f"{cite_col} as citations")
+    if cite_cnt_col:
+        select_cols.append(f"{cite_cnt_col} as citation_count")
+    select_sql = ", ".join(select_cols)
+
+    conds, c_params = _concept_filter_conds(conn, ctype_col, court_col, date_col,
+                                            court_type, year_from, year_to)
+    conds_sql = (" AND " + " AND ".join(conds)) if conds else ""
+
+    # Date-index hint: same rationale as /api/search (walk the court's date-ordered
+    # slice instead of fetching one row per FTS match to sort).
+    idx_hint = ""
+    try:
+        idx_names = {r[0] for r in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='index' AND tbl_name='cases'").fetchall()}
+        for cand in (f"idx_cases_{date_col}", "idx_cases_date", "idx_cases_date_filed"):
+            if cand in idx_names:
+                idx_hint = f"INDEXED BY {cand}"
+                break
+    except Exception:
+        idx_hint = ""
+
+    def candidate_rows(match_q, table, limit):
+        if not match_q:
+            return []
+        if conds:
+            return conn.execute(
+                f"SELECT {select_sql} FROM cases WHERE rowid IN "
+                f"(SELECT rowid FROM {table} WHERE {table} MATCH ?){conds_sql} "
+                f"ORDER BY {date_col} DESC LIMIT ?",
+                [match_q] + c_params + [limit]).fetchall()
+        return conn.execute(
+            f"SELECT {select_sql} FROM cases {idx_hint} WHERE rowid IN "
+            f"(SELECT rowid FROM {table} WHERE {table} MATCH ?) "
+            f"ORDER BY {date_col} DESC LIMIT ?",
+            [match_q] + [limit]).fetchall()
+
+    phrase = " ".join(words).lower()
+    stop = {"v", "vs", "versus", "in", "re", "and", "the", "of", "et", "al", "a", "an", "is",
+            "no", "not", "to", "for", "with", "without", "absent", "there", "that", "this",
+            "it", "its", "on", "by", "as", "at", "be", "are", "was", "were", "any", "if"}
+    keywords = []
+    for w in words:
+        lw = w.lower()
+        if lw not in keywords and len(lw) > 1:
+            keywords.append(lw)
+    or_words = [w for w in keywords if w not in stop and len(w) >= 4][:6]
+
+    passes = []  # (rows, rank)
+    per_pass = max(20, CONCEPT_MAX_CANDIDATES // 2)
+    if has_fts:
+        try:
+            if 2 <= len(words) <= 14 and fts_has_text:
+                passes.append((candidate_rows(f'text:"{phrase}"', "cases_fts", per_pass), 0))
+            and_q = build_fts_query(words, "text") if fts_has_text else None
+            if and_q:
+                passes.append((candidate_rows(and_q, "cases_fts", per_pass), 1))
+            if or_words and fts_has_text:
+                or_q = " OR ".join(f'text:"{w}"' for w in or_words)
+                passes.append((candidate_rows(or_q, "cases_fts", per_pass), 2))
+            if fts_has_name:
+                name_q = build_fts_query(words, "name")
+                if name_q:
+                    passes.append((candidate_rows(name_q, "cases_fts", per_pass), 3))
+        except Exception:
+            pass  # malformed FTS syntax for this query shape - proceed with what we have
+
+    merged = []
+    for rows, rank in passes:
+        merged.extend((rank, r) for r in rows)
+    merged.sort(key=lambda item: str(item[1]["date_filed"] or ""), reverse=True)
+    merged.sort(key=lambda item: item[0])
+    candidates = []
+    seen = set()
+    for _, r in merged:
+        if r["id"] in seen:
+            continue
+        seen.add(r["id"])
+        candidates.append(r)
+        if len(candidates) >= CONCEPT_MAX_CANDIDATES:
+            break
+
+    if not candidates:
+        return [], False, None
+
+    # Fetch opinion text for the candidates and build excerpts.
+    id_list = [r["id"] for r in candidates]
+    placeholders = ",".join(["?"] * len(id_list))
+    text_rows = {tr["id"]: tr[0] for tr in conn.execute(
+        f"SELECT {text_col}, id FROM cases WHERE id IN ({placeholders})", id_list).fetchall()}
+    row_map = {r["id"]: r for r in candidates}
+    excerpts = {}
+    for cid in id_list:
+        excerpts[cid] = _concept_excerpt(text_rows.get(cid), keywords,
+                                          phrase if 2 <= len(words) <= 14 else None)
+
+    def shape_unfiltered(r):
+        return _shape_concept_row(r, (excerpts[r["id"]] or "")[:200] or None, None, None,
+                                  cite_col, cite_cnt_col, ctype_col)
+
+    if not NVIDIA_API_KEY:
+        return [shape_unfiltered(r) for r in candidates], False, \
+            "AI filtering is not configured - showing unfiltered keyword candidates."
+
+    # Nemotron filtering, in parallel batches.
+    batches = [id_list[i:i + CONCEPT_BATCH_SIZE]
+               for i in range(0, len(id_list), CONCEPT_BATCH_SIZE)]
+
+    def batch_user_content(batch_ids):
+        parts = [f'CONCEPT QUERY: "{q}"',
+                 "For each candidate case below, score how well the opinion substantively "
+                 "addresses the concept (different wording still counts).",
+                 "CASES:"]
+        for cid in batch_ids:
+            r = row_map[cid]
+            parts.append(f"### id={cid} | {r['case_name']} | {r['court']} | "
+                         f"{str(r['date_filed'] or '')[:10]}\nEXCERPT: {excerpts[cid]}")
+        return "\n\n".join(parts)
+
+    verdicts = {}
+    failed = 0
+
+    def run_batch(batch_ids):
+        for attempt in (0, 1):
+            try:
+                return _parse_verdicts(_nemotron_chat(batch_user_content(batch_ids)))
+            except Exception as e:
+                if attempt == 1:
+                    print(f"[concept] batch failed ({len(batch_ids)} cases): {e}", flush=True)
+                    time.sleep(1.0)
+        return None
+
+    with ThreadPoolExecutor(max_workers=CONCEPT_MAX_WORKERS) as pool:
+        for result in pool.map(run_batch, batches):
+            if result is None:
+                failed += 1
+            else:
+                for v in result:
+                    verdicts[v["id"]] = v
+
+    if not verdicts:
+        return [shape_unfiltered(r) for r in candidates], False, \
+            "AI filter is unavailable right now - showing unfiltered keyword candidates."
+
+    note = None
+    if failed:
+        note = (f"{failed} of {len(batches)} AI batches failed; some candidates "
+                "were left unfiltered and dropped.")
+
+    kept = []
+    for r in candidates:
+        v = verdicts.get(r["id"])
+        if not v:
+            continue
+        relevant = v["verdict"] in ("highly relevant", "relevant") or v["score"] >= 6
+        if not relevant:
+            continue
+        quote = v["quote"]
+        if quote and quote.lower() not in (excerpts[r["id"]] or "").lower():
+            quote = quote[:200]  # model paraphrase - keep it short, still useful
+        snippet = quote or (excerpts[r["id"]] or "")[:200] or None
+        kept.append(_shape_concept_row(r, snippet, round(v["score"], 1), v["verdict"],
+                                       cite_col, cite_cnt_col, ctype_col))
+
+    # score desc, then citation count desc, then newest first
+    kept.sort(key=lambda item: (-(item.get("ai_score") or 0),
+                                -(item.get("citation_count") or 0),
+                                str(item.get("date_filed") or "")))
+    kept = kept[:200]
+    return kept, True, note
+
+@app.route("/api/semantic")
+def semantic_search():
+    """Concept search: broad FTS candidate harvest, filtered and ranked by
+    NVIDIA Nemotron so results match the idea even when worded differently."""
+    t0 = time.time()
+    q = request.args.get("q", "").strip()
+    scope = request.args.get("scope", "text").strip().lower()  # accepted; candidates cover text+name
+    court_type = request.args.get("court_type", "").strip()
+    year_from = request.args.get("year_from", "").strip()
+    year_to = request.args.get("year_to", "").strip()
+    try:
+        page = max(1, int(request.args.get("page", 1)))
+    except ValueError:
+        page = 1
+    page_size = 20
+
+    base = {"page": page, "page_size": page_size}
+    if not NVIDIA_API_KEY:
+        return jsonify({**base, "total": 0, "results": [], "ai_filtered": False,
+                        "note": "AI concept search is not configured (missing NVIDIA_API_KEY)."})
+    if not q or not os.path.exists(DB_PATH):
+        return jsonify({**base, "total": 0, "results": [], "ai_filtered": False})
+
+    maybe_start_warmup()
+    cache_key = (q.lower(), court_type, year_from, year_to)
+    with _sem_lock_for(cache_key):
+        meta = _SEM_CACHE.get(cache_key)
+        now = time.time()
+        if not meta or now - meta["ts"] >= CONCEPT_CACHE_TTL:
+            conn = get_db()
+            try:
+                kept, ai_ok, note = _concept_compute(conn, q, scope, court_type, year_from, year_to)
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                return jsonify({**base, "total": 0, "results": [], "ai_filtered": False,
+                                "note": f"Concept search error: {e}"}), 500
+            finally:
+                conn.close()
+            meta = {"ts": now, "kept": kept, "ai_ok": ai_ok, "note": note}
+            _SEM_CACHE[cache_key] = meta
+            if len(_SEM_CACHE) > 32:
+                for k in sorted(_SEM_CACHE, key=lambda k: _SEM_CACHE[k]["ts"])[:-16]:
+                    _SEM_CACHE.pop(k, None)
+
+    kept = meta["kept"]
+    total = len(kept)
+    start = (page - 1) * page_size
+    return jsonify({
+        "total": total,
+        "page": page,
+        "page_size": page_size,
+        "results": kept[start:start + page_size],
+        "ai_filtered": meta["ai_ok"],
+        "model": NEMOTRON_MODEL if meta["ai_ok"] else None,
+        "note": meta.get("note"),
+        "took_ms": int((time.time() - t0) * 1000),
+    })
 
 @app.route("/api/case/<path:case_id>")
 def get_case(case_id):

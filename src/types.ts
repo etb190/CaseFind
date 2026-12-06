@@ -21,6 +21,9 @@ export interface SearchResultItem {
   citations: string[];
   citation_count?: number;
   snippet?: string;
+  /** Concept-search fields (present when the Nemotron AI filter ran) */
+  ai_score?: number;
+  ai_verdict?: string;
 }
 
 export interface SearchResponse {
@@ -28,6 +31,11 @@ export interface SearchResponse {
   page: number;
   page_size: number;
   results: SearchResultItem[];
+  /** Concept-search extras */
+  ai_filtered?: boolean;
+  model?: string | null;
+  note?: string | null;
+  took_ms?: number;
 }
 
 export interface CourtOption {
