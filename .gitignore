@@ -7,3 +7,7 @@ dockets.pkl
 clusters.pkl
 __pycache__/
 node_modules/
+
+# generated Kaggle server notebook (embeds the ngrok token)
+CaseFindServer.ipynb
+kaggle/CaseFindServer.ipynb
