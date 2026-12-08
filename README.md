@@ -45,6 +45,47 @@ npm run preview
 
 ---
 
+## Use Kaggle (or any remote host) as the Backend
+
+The frontend talks to the backend through two optional settings, so the API does
+not have to live on the same machine:
+
+| Variable | Used by | Purpose |
+| --- | --- | --- |
+| `VITE_API_TARGET` | `npm run dev` | URL the Vite dev server proxies `/api/*` to |
+| `VITE_API_BASE` | `npm run build` | Absolute backend URL baked into the static build |
+
+Both default to the local backend (`http://localhost:8001` / same origin). When
+the backend runs in a Kaggle notebook exposed with ngrok (see
+`CasefindKaggle.ipynb`), copy the printed `PUBLIC URL` and use one of:
+
+```bash
+# Option A - local dev server proxying to Kaggle (no CORS needed)
+VITE_API_TARGET=https://xxxx-xx-xx-xx-xx.ngrok-free.app npm run dev
+
+# Option B - static build that calls Kaggle directly (CORS required)
+VITE_API_BASE=https://xxxx-xx-xx-xx-xx.ngrok-free.app npm run build
+```
+
+On Windows PowerShell set the variable first:
+```powershell
+$env:VITE_API_TARGET = "https://xxxx.ngrok-free.app"; npm run dev
+```
+
+Notes:
+- The ngrok URL changes every time the Kaggle session restarts; update the
+  variable (or `.env.local`) and restart/rebuild.
+- `VITE_API_BASE` is compiled into the bundle, so it is visible to clients. It
+  must be `https` if the frontend is served over `https`.
+- For `VITE_API_BASE` builds, the backend must answer CORS preflights for the
+  `ngrok-skip-browser-warning` header (the Kaggle notebook does this with an
+  `Access-Control-Allow-Headers` of `Content-Type, Authorization`; change it to
+  `*` or add `ngrok-skip-browser-warning`).
+- Kaggle notebooks stop after a few idle hours; keep the keep-alive cell running.
+- The ngrok tunnel exposes the API publicly - anyone with the URL can read it.
+
+---
+
 ## Ingesting Cases (100K+ on Lightning AI or any Linux box)
 
 The database is plain SQLite — 100K opinions is roughly 3–6 GB including the FTS5 index, well within reach:

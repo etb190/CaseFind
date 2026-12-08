@@ -1,0 +1,1477 @@
+{
+ "ag": {
+  "full": "United States Attorneys General",
+  "jurisdiction": "FS",
+  "short": "Attorneys General"
+ },
+ "akd": {
+  "full": "District Court, D. Alaska",
+  "jurisdiction": "FD",
+  "short": "D. Alaska"
+ },
+ "ald": {
+  "full": "District Court, D. Alabama",
+  "jurisdiction": "FD",
+  "short": "D. Alabama"
+ },
+ "almd": {
+  "full": "District Court, M.D. Alabama",
+  "jurisdiction": "FD",
+  "short": "M.D. Alabama"
+ },
+ "alnd": {
+  "full": "District Court, N.D. Alabama",
+  "jurisdiction": "FD",
+  "short": "N.D. Alabama"
+ },
+ "alsd": {
+  "full": "District Court, S.D. Alabama",
+  "jurisdiction": "FD",
+  "short": "S.D. Alabama"
+ },
+ "ard": {
+  "full": "United States District Court for the District of Arkansas",
+  "jurisdiction": "FD",
+  "short": "United States District Court for the District of Arkansas"
+ },
+ "ared": {
+  "full": "District Court, E.D. Arkansas",
+  "jurisdiction": "FD",
+  "short": "E.D. Arkansas"
+ },
+ "arwd": {
+  "full": "District Court, W.D. Arkansas",
+  "jurisdiction": "FD",
+  "short": "W.D. Arkansas"
+ },
+ "asbca": {
+  "full": "Armed Services Board of Contract Appeals",
+  "jurisdiction": "FS",
+  "short": "Armed Services Board of Contract Appeals"
+ },
+ "azd": {
+  "full": "District Court, D. Arizona",
+  "jurisdiction": "FD",
+  "short": "D. Arizona"
+ },
+ "bia": {
+  "full": "Board of Immigration Appeals",
+  "jurisdiction": "FS",
+  "short": "Board of Immigration Appeals"
+ },
+ "bpai": {
+  "full": "Board of Patent Appeals and Interferences",
+  "jurisdiction": "FS",
+  "short": "Board of Patent Appeals and Interferences"
+ },
+ "bta": {
+  "full": "United States Board of Tax Appeals",
+  "jurisdiction": "FS",
+  "short": "Board of Tax Appeals"
+ },
+ "bva": {
+  "full": "Board of Veterans' Appeals",
+  "jurisdiction": "FS",
+  "short": "Board of Veterans' Appeals"
+ },
+ "ca1": {
+  "full": "Court of Appeals for the First Circuit",
+  "jurisdiction": "F",
+  "short": "First Circuit"
+ },
+ "ca10": {
+  "full": "Court of Appeals for the Tenth Circuit",
+  "jurisdiction": "F",
+  "short": "Tenth Circuit"
+ },
+ "ca11": {
+  "full": "Court of Appeals for the Eleventh Circuit",
+  "jurisdiction": "F",
+  "short": "Eleventh Circuit"
+ },
+ "ca2": {
+  "full": "Court of Appeals for the Second Circuit",
+  "jurisdiction": "F",
+  "short": "Second Circuit"
+ },
+ "ca3": {
+  "full": "Court of Appeals for the Third Circuit",
+  "jurisdiction": "F",
+  "short": "Third Circuit"
+ },
+ "ca4": {
+  "full": "Court of Appeals for the Fourth Circuit",
+  "jurisdiction": "F",
+  "short": "Fourth Circuit"
+ },
+ "ca5": {
+  "full": "Court of Appeals for the Fifth Circuit",
+  "jurisdiction": "F",
+  "short": "Fifth Circuit"
+ },
+ "ca6": {
+  "full": "Court of Appeals for the Sixth Circuit",
+  "jurisdiction": "F",
+  "short": "Sixth Circuit"
+ },
+ "ca7": {
+  "full": "Court of Appeals for the Seventh Circuit",
+  "jurisdiction": "F",
+  "short": "Seventh Circuit"
+ },
+ "ca8": {
+  "full": "Court of Appeals for the Eighth Circuit",
+  "jurisdiction": "F",
+  "short": "Eighth Circuit"
+ },
+ "ca9": {
+  "full": "Court of Appeals for the Ninth Circuit",
+  "jurisdiction": "F",
+  "short": "Ninth Circuit"
+ },
+ "caca": {
+  "full": "Circuit Court for California",
+  "jurisdiction": "F",
+  "short": "California Circuit"
+ },
+ "cacd": {
+  "full": "District Court, C.D. California",
+  "jurisdiction": "FD",
+  "short": "C.D. California"
+ },
+ "cadc": {
+  "full": "Court of Appeals for the D.C. Circuit",
+  "jurisdiction": "F",
+  "short": "D.C. Circuit"
+ },
+ "caed": {
+  "full": "District Court, E.D. California",
+  "jurisdiction": "FD",
+  "short": "E.D. California"
+ },
+ "cafc": {
+  "full": "Court of Appeals for the Federal Circuit",
+  "jurisdiction": "F",
+  "short": "Federal Circuit"
+ },
+ "californiad": {
+  "full": "District Court, D. California",
+  "jurisdiction": "FD",
+  "short": "D. California"
+ },
+ "canalzoned": {
+  "full": "District Court, Canal Zone",
+  "jurisdiction": "FD",
+  "short": "District Court, Canal Zone"
+ },
+ "cand": {
+  "full": "District Court, N.D. California",
+  "jurisdiction": "FD",
+  "short": "N.D. California"
+ },
+ "casd": {
+  "full": "District Court, S.D. California",
+  "jurisdiction": "FD",
+  "short": "S.D. California"
+ },
+ "cavc": {
+  "full": "United States Court of Appeals for Veterans Claims",
+  "jurisdiction": "FS",
+  "short": "Veterans Claims"
+ },
+ "cbca": {
+  "full": "Civilian Board of Contract Appeals",
+  "jurisdiction": "FS",
+  "short": "Civilian Board of Contract Appeals"
+ },
+ "cc": {
+  "full": "United States Court of Claims",
+  "jurisdiction": "FS",
+  "short": "Court of Claims"
+ },
+ "ccpa": {
+  "full": "Court of Customs and Patent Appeals",
+  "jurisdiction": "FS",
+  "short": "Customs and Patent Appeals"
+ },
+ "circtcapefearnc": {
+  "full": "U.S. Circuit Court District of Cape Fear (North Carolina)",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court District of Cape Fear (North Carolina)"
+ },
+ "circtdal": {
+  "full": "U.S. Circuit Court for the District of Alabama",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Alabama"
+ },
+ "circtdalb": {
+  "full": "U.S. Circuit Court District of Albemarle (North Carolina)",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court District of Albemarle (North Carolina)"
+ },
+ "circtdalbanyny": {
+  "full": "U.S. Circuit Court for the District of Albany New York",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Albany New York"
+ },
+ "circtdar": {
+  "full": "U.S. Circuit Court for the District of Arkansas",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Arkansas"
+ },
+ "circtdca": {
+  "full": "U.S. Circuit Court for the District of California",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of California"
+ },
+ "circtdco": {
+  "full": "U.S. Circuit Court for the District of Colorado",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Colorado"
+ },
+ "circtdct": {
+  "full": "U.S. Circuit Court for the District of Connecticut",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Connecticut"
+ },
+ "circtddc": {
+  "full": "U.S. Circuit Court for the District of District of Columbia",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of District of Columbia"
+ },
+ "circtdedenton": {
+  "full": "U.S. Circuit Court District of Edenton (North Carolina)",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court District of Edenton (North Carolina)"
+ },
+ "circtdel": {
+  "full": "U.S. Circuit Court for the District of Delaware",
+  "jurisdiction": "F",
+  "short": "Circuit Court of Delaware"
+ },
+ "circtdga": {
+  "full": "U.S. Circuit Court for the District of Georgia",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Georgia"
+ },
+ "circtdia": {
+  "full": "U.S. Circuit Court for the District of Iowa",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Iowa"
+ },
+ "circtdid": {
+  "full": "U.S. Circuit Court for the District of Idaho",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Idaho"
+ },
+ "circtdil": {
+  "full": "U.S. Circuit Court for the District of Illinois",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Illinois"
+ },
+ "circtdin": {
+  "full": "U.S. Circuit Court for the District of Indiana",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Indiana"
+ },
+ "circtdks": {
+  "full": "U.S. Circuit Court for the District of Kansas",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Kansas"
+ },
+ "circtdky": {
+  "full": "U.S. Circuit Court for the District of Kentucky",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Kentucky"
+ },
+ "circtdla": {
+  "full": "U.S. Circuit Court for the District of Louisiana",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Louisiana"
+ },
+ "circtdma": {
+  "full": "U.S. Circuit Court for the District of Massachusetts",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Massachusetts"
+ },
+ "circtdmd": {
+  "full": "U.S. Circuit Court for the District of Maryland",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Maryland"
+ },
+ "circtdme": {
+  "full": "U.S. Circuit Court for the District of Maine",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Maine"
+ },
+ "circtdmi": {
+  "full": "U.S. Circuit Court for the District of Michigan",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Michigan"
+ },
+ "circtdmn": {
+  "full": "U.S. Circuit Court for the District of Minnesota",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Minnesota"
+ },
+ "circtdmo": {
+  "full": "U.S. Circuit Court for the District of Missouri",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Missouri"
+ },
+ "circtdms": {
+  "full": "U.S. Circuit Court for the District of Mississippi",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Mississippi"
+ },
+ "circtdmt": {
+  "full": "U.S. Circuit Court for the District of Montana",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Montana"
+ },
+ "circtdnd": {
+  "full": "U.S. Circuit Court for the District of North Dakota",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of North Dakota"
+ },
+ "circtdne": {
+  "full": "U.S. Circuit Court for the District of Nebraska",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Nebraska"
+ },
+ "circtdnewbern": {
+  "full": "U.S. Circuit Court District of New Bern (North Carolina)",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court District of New Bern (North Carolina)"
+ },
+ "circtdnh": {
+  "full": "U.S. Circuit Court for the District of New Hampshire",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of New Hampshire"
+ },
+ "circtdnj": {
+  "full": "U.S. Circuit Court for the District of New Jersey",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of New Jersey"
+ },
+ "circtdnv": {
+  "full": "U.S. Circuit Court for the District of Nevada",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Nevada"
+ },
+ "circtdoh": {
+  "full": "U.S. Circuit Court for the District of Ohio",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Ohio"
+ },
+ "circtdor": {
+  "full": "U.S. Circuit Court for the District of Oregon",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Oregon"
+ },
+ "circtdpa": {
+  "full": "U.S. Circuit Court for the District of Pennsylvania",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Pennsylvania"
+ },
+ "circtdpamptico": {
+  "full": "U.S. Circuit Court District of Pamptico (North Carolina)",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court District of Pamptico (North Carolina)"
+ },
+ "circtdri": {
+  "full": "U.S. Circuit Court for the District of Rhode Island",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Rhode Island"
+ },
+ "circtdsc": {
+  "full": "U.S. Circuit Court for the District of South Carolina",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of South Carolina"
+ },
+ "circtdsd": {
+  "full": "U.S. Circuit Court for the District of South Dakota",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of South Dakota"
+ },
+ "circtdterrar": {
+  "full": "U.S. Circuit Court for the District of Territory of Arkansas",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Territory of Arkansas"
+ },
+ "circtdtx": {
+  "full": "U.S. Circuit Court for the District of Texas",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Texas"
+ },
+ "circtdut": {
+  "full": "U.S. Circuit Court for the District of Utah",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Utah"
+ },
+ "circtdva": {
+  "full": "U.S. Circuit Court for the District of Virginia",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Virginia"
+ },
+ "circtdvt": {
+  "full": "U.S. Circuit Court for the District of Vermont",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Vermont"
+ },
+ "circtdwa": {
+  "full": "U.S. Circuit Court for the District of Washington",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Washington"
+ },
+ "circtdwi": {
+  "full": "U.S. Circuit Court for the District of Wisconsin",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Wisconsin"
+ },
+ "circtdwilm": {
+  "full": "U.S. Circuit Court District of Wilmington (North Carolina)",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court District of Wilmington (North Carolina)"
+ },
+ "circtdwv": {
+  "full": "U.S. Circuit Court for the District of West Virginia",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of West Virginia"
+ },
+ "circtdwy": {
+  "full": "U.S. Circuit Court for the District of Wyoming",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Wyoming"
+ },
+ "circtedar": {
+  "full": "U.S. Circuit Court for the District of Eastern Arkansas",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Arkansas"
+ },
+ "circtedil": {
+  "full": "U.S. Circuit Court for the Eastern District of Illinois",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the Eastern District of Illinois"
+ },
+ "circtedky": {
+  "full": "U.S. Circuit Court for the District of Eastern Kentucky",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Kentucky"
+ },
+ "circtedla": {
+  "full": "U.S. Circuit Court for the District of Eastern Louisiana",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Louisiana"
+ },
+ "circtedmi": {
+  "full": "U.S. Circuit Court for the District of Eastern Michigan",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Michigan"
+ },
+ "circtedmo": {
+  "full": "U.S. Circuit Court for the District of Eastern Missouri",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Missouri"
+ },
+ "circtednc": {
+  "full": "U.S. Circuit Court for the District of Eastern North Carolina",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern North Carolina"
+ },
+ "circtedny": {
+  "full": "U.S. Circuit Court for the District of Eastern New York",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern New York"
+ },
+ "circtedok": {
+  "full": "U.S. Circuit Court for the District of Eastern Oklahoma",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Oklahoma"
+ },
+ "circtedpa": {
+  "full": "U.S. Circuit Court for the District of Eastern Pennsylvania",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Pennsylvania"
+ },
+ "circtedsc": {
+  "full": "United States Circuit Court for the Eastern District of South Carolina",
+  "jurisdiction": "F",
+  "short": "United States Circuit Court for the Eastern District of South Carolina"
+ },
+ "circtedtn": {
+  "full": "U.S. Circuit Court for the District of Eastern Tennessee",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Tennessee"
+ },
+ "circtedtx": {
+  "full": "U.S. Circuit Court for the District of Eastern Texas",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Texas"
+ },
+ "circtedva": {
+  "full": "U.S. Circuit Court for the District of Eastern Virginia",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Virginia"
+ },
+ "circtedwa": {
+  "full": "U.S. Circuit Court for the District of Eastern Washington",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Washington"
+ },
+ "circtedwi": {
+  "full": "U.S. Circuit Court for the District of Eastern Wisconsin",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Eastern Wisconsin"
+ },
+ "circtmdal": {
+  "full": "U.S. Circuit Court for the District of Middle Alabama",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Middle Alabama"
+ },
+ "circtmdpa": {
+  "full": "U.S. Circuit Court for the District of Middle Pennsylvania",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Middle Pennsylvania"
+ },
+ "circtmdtn": {
+  "full": "U.S. Circuit Court for the District of Middle Tennessee",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Middle Tennessee"
+ },
+ "circtmissterr": {
+  "full": "U.S. Circuit Court for the Mississippi Territory",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the Mississippi Territory"
+ },
+ "circtnc": {
+  "full": "U.S. Circuit Court for the District of North Carolina",
+  "jurisdiction": "F",
+  "short": "Circuit Court of North Carolina"
+ },
+ "circtndal": {
+  "full": "U.S. Circuit Court for the District of Northern Alabama",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Northern Alabama"
+ },
+ "circtndca": {
+  "full": "U.S. Circuit Court for the District of Northern California",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Northern California"
+ },
+ "circtndfl": {
+  "full": "United States Circuit Court for the Northern District of Florida",
+  "jurisdiction": "F",
+  "short": "United States Circuit Court for the Northern District of Florida"
+ },
+ "circtndga": {
+  "full": "U.S. Circuit Court for the Northern District of Georgia",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the Northern District of Georgia"
+ },
+ "circtndil": {
+  "full": "U.S. Circuit Court for the Northern District of Illnois",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the Northern District of Illnois"
+ },
+ "circtndms": {
+  "full": "U.S. Circuit Court for the District of Northern Mississippi",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Northern Mississippi"
+ },
+ "circtndny": {
+  "full": "U.S. Circuit Court for the District of Northern New York",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Northern New York"
+ },
+ "circtndoh": {
+  "full": "U.S. Circuit Court for the District of Northern Ohio",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Northern Ohio"
+ },
+ "circtndtx": {
+  "full": "U.S. Circuit Court for the District of Northern Texas",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Northern Texas"
+ },
+ "circtndwv": {
+  "full": "U.S. Circuit Court for the District of Northern West Virginia",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Northern West Virginia"
+ },
+ "circtnia": {
+  "full": "U.S. Circuit Court for the District of Northern Iowa",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Northern Iowa"
+ },
+ "circtny": {
+  "full": "U.S. Circuit Court for New York",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for New York"
+ },
+ "circtsdal": {
+  "full": "U.S. Circuit Court for the District of Southern Alabama",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Southern Alabama"
+ },
+ "circtsdca": {
+  "full": "U.S. Circuit Court for the District of Southern California",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Southern California"
+ },
+ "circtsdfl": {
+  "full": "United States Circuit Court for the Southern District of Florida",
+  "jurisdiction": "F",
+  "short": "United States Circuit Court for the Southern District of Florida"
+ },
+ "circtsdga": {
+  "full": "U.S. Circuit Court for the Southern District of Georgia",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the Southern District of Georgia"
+ },
+ "circtsdia": {
+  "full": "U.S. Circuit Court for the Southern District of Iowa",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the Southern District of Iowa"
+ },
+ "circtsdil": {
+  "full": "U.S. Circuit Court for the Southern District of Illnois",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the Southern District of Illnois"
+ },
+ "circtsdms": {
+  "full": "U.S. Circuit Court for the District of Southern Mississippi",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Southern Mississippi"
+ },
+ "circtsdny": {
+  "full": "U.S. Circuit Court for the District of Southern New York",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Southern New York"
+ },
+ "circtsdoh": {
+  "full": "U.S. Circuit Court for the District of Southern Ohio",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Southern Ohio"
+ },
+ "circtsdtex": {
+  "full": "U.S. Circuit Court for the District of Southern Texas",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Southern Texas"
+ },
+ "circtsdwv": {
+  "full": "U.S. Circuit Court for the District of Southern West Virginia",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Southern West Virginia"
+ },
+ "circttenn": {
+  "full": "U.S. Circuit Court for the District of Tennessee",
+  "jurisdiction": "F",
+  "short": "Circuit Court of Tennessee"
+ },
+ "circtwdar": {
+  "full": "U.S. Circuit Court for the District of Western Arkansas",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Arkansas"
+ },
+ "circtwdky": {
+  "full": "U.S. Circuit Court for the District of Western Kentucky",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Kentucky"
+ },
+ "circtwdla": {
+  "full": "U.S. Circuit Court for the District of Western Louisiana",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Louisiana"
+ },
+ "circtwdmi": {
+  "full": "U.S. Circuit Court for the District of Western Michigan",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Michigan"
+ },
+ "circtwdmo": {
+  "full": "U.S. Circuit Court for the District of Western Missouri",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Missouri"
+ },
+ "circtwdnc": {
+  "full": "U.S. Circuit Court for the District of Western North Carolina",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western North Carolina"
+ },
+ "circtwdny": {
+  "full": "U.S. Circuit Court for the District of Western New York",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western New York"
+ },
+ "circtwdok": {
+  "full": "U.S. Circuit Court for the District of Western Oklahoma",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Oklahoma"
+ },
+ "circtwdpa": {
+  "full": "U.S. Circuit Court for the District of Western Pennsylvania",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Pennsylvania"
+ },
+ "circtwdtex": {
+  "full": "U.S. Circuit Court for the District of Western Texas",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Texas"
+ },
+ "circtwdtn": {
+  "full": "U.S. Circuit Court for the District of Western Tennessee",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Tennessee"
+ },
+ "circtwdva": {
+  "full": "U.S. Circuit Court for the District of Western Virginia",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Virginia"
+ },
+ "circtwdwa": {
+  "full": "U.S. Circuit Court for the District of Western Washington",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Washington"
+ },
+ "circtwdwi": {
+  "full": "U.S. Circuit Court for the District of Western Wisconsin",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court for the District of Western Wisconsin"
+ },
+ "cit": {
+  "full": "United States Court of International Trade",
+  "jurisdiction": "FS",
+  "short": "Court of International Trade"
+ },
+ "cod": {
+  "full": "District Court, D. Colorado",
+  "jurisdiction": "FD",
+  "short": "D. Colorado"
+ },
+ "com": {
+  "full": "Commerce Court",
+  "jurisdiction": "FS",
+  "short": "Commerce Court"
+ },
+ "ctappindterr": {
+  "full": "Court Of Appeals Of Indian Territory",
+  "jurisdiction": "F",
+  "short": "Court Of Appeals Of Indian Territory"
+ },
+ "ctd": {
+  "full": "District Court, D. Connecticut",
+  "jurisdiction": "FD",
+  "short": "D. Connecticut"
+ },
+ "cusc": {
+  "full": "United States Customs Court",
+  "jurisdiction": "FS",
+  "short": "U.S. Customs Court"
+ },
+ "dcd": {
+  "full": "District Court, District of Columbia",
+  "jurisdiction": "FD",
+  "short": "District of Columbia"
+ },
+ "ded": {
+  "full": "District Court, D. Delaware",
+  "jurisdiction": "FD",
+  "short": "D. Delaware"
+ },
+ "deptinterior": {
+  "full": "Department of Interior",
+  "jurisdiction": "FS",
+  "short": "Department of Interior"
+ },
+ "eca": {
+  "full": "Emergency Court of Appeals",
+  "jurisdiction": "FS",
+  "short": "Emergency Court of Appeals"
+ },
+ "fisc": {
+  "full": "Foreign Intelligence Surveillance Court",
+  "jurisdiction": "FS",
+  "short": "Foreign Intelligence Surveillance Court"
+ },
+ "fiscr": {
+  "full": "Foreign Intelligence Surveillance Court of Review",
+  "jurisdiction": "FS",
+  "short": "Foreign Intelligence Surveillance Court of Review"
+ },
+ "fld": {
+  "full": "District Court, D. Florida",
+  "jurisdiction": "FD",
+  "short": "D. Florida"
+ },
+ "flmd": {
+  "full": "District Court, M.D. Florida",
+  "jurisdiction": "FD",
+  "short": "M.D. Florida"
+ },
+ "flnd": {
+  "full": "District Court, N.D. Florida",
+  "jurisdiction": "FD",
+  "short": "N.D. Florida"
+ },
+ "flsd": {
+  "full": "District Court, S.D. Florida",
+  "jurisdiction": "FD",
+  "short": "S.D. Florida"
+ },
+ "gad": {
+  "full": "District Court, D. Georgia",
+  "jurisdiction": "FD",
+  "short": "D. Georgia"
+ },
+ "gamd": {
+  "full": "District Court, M.D. Georgia",
+  "jurisdiction": "FD",
+  "short": "M.D. Georgia"
+ },
+ "gand": {
+  "full": "District Court, N.D. Georgia",
+  "jurisdiction": "FD",
+  "short": "N.D. Georgia"
+ },
+ "gasd": {
+  "full": "District Court, S.D. Georgia",
+  "jurisdiction": "FD",
+  "short": "S.D. Georgia"
+ },
+ "gud": {
+  "full": "District Court, D. Guam",
+  "jurisdiction": "FD",
+  "short": "D. Guam"
+ },
+ "hid": {
+  "full": "District Court, D. Hawaii",
+  "jurisdiction": "FD",
+  "short": "D. Hawaii"
+ },
+ "iad": {
+  "full": "District Court, D. Iowa",
+  "jurisdiction": "FD",
+  "short": "D. Iowa"
+ },
+ "iand": {
+  "full": "District Court, N.D. Iowa",
+  "jurisdiction": "FD",
+  "short": "N.D. Iowa"
+ },
+ "iasd": {
+  "full": "District Court, S.D. Iowa",
+  "jurisdiction": "FD",
+  "short": "S.D. Iowa"
+ },
+ "idd": {
+  "full": "District Court, D. Idaho",
+  "jurisdiction": "FD",
+  "short": "D. Idaho"
+ },
+ "ilcd": {
+  "full": "District Court, C.D. Illinois",
+  "jurisdiction": "FD",
+  "short": "C.D. Illinois"
+ },
+ "illinoisd": {
+  "full": "District Court, D. Illinois",
+  "jurisdiction": "FD",
+  "short": "D. Illinois"
+ },
+ "illinoised": {
+  "full": "District Court, E.D. Illinois",
+  "jurisdiction": "FD",
+  "short": "E.D. Illinois"
+ },
+ "ilnd": {
+  "full": "District Court, N.D. Illinois",
+  "jurisdiction": "FD",
+  "short": "N.D. Illinois"
+ },
+ "ilsd": {
+  "full": "District Court, S.D. Illinois",
+  "jurisdiction": "FD",
+  "short": "S.D. Illinois"
+ },
+ "indcirct": {
+  "full": "Indiana Circuit Court",
+  "jurisdiction": "F",
+  "short": "Indiana Circuit Court"
+ },
+ "indianad": {
+  "full": "District Court, D. Indiana",
+  "jurisdiction": "FD",
+  "short": "D. Indiana"
+ },
+ "innd": {
+  "full": "District Court, N.D. Indiana",
+  "jurisdiction": "FD",
+  "short": "N.D. Indiana"
+ },
+ "insd": {
+  "full": "District Court, S.D. Indiana",
+  "jurisdiction": "FD",
+  "short": "S.D. Indiana"
+ },
+ "jpml": {
+  "full": "United States Judicial Panel on Multidistrict Litigation",
+  "jurisdiction": "FS",
+  "short": "Judicial Panel on Multidistrict Litigation"
+ },
+ "judcoun": {
+  "full": "Circuit Judicial Councils",
+  "jurisdiction": "FS",
+  "short": "Circuit Judicial Councils"
+ },
+ "judcoun10": {
+  "full": "Judicial Council of The Tenth Circuit",
+  "jurisdiction": "FS",
+  "short": "Judicial Council of The Tenth Circuit"
+ },
+ "judcoun2": {
+  "full": "Judicial Council of The Second Circuit",
+  "jurisdiction": "FS",
+  "short": "Judicial Council of The Second Circuit"
+ },
+ "judcoun3": {
+  "full": "Judicial Council of The Third Circuit",
+  "jurisdiction": "FS",
+  "short": "Judicial Council of The Third Circuit"
+ },
+ "judcoun5": {
+  "full": "Judicial Council of The Fifth Circuit",
+  "jurisdiction": "FS",
+  "short": "Judicial Council of The Fifth Circuit"
+ },
+ "judcoun6": {
+  "full": "Judicial Council of The Sixth Circuit",
+  "jurisdiction": "FS",
+  "short": "Judicial Council of The Sixth Circuit"
+ },
+ "judcoun7": {
+  "full": "Judicial Council of The Seventh Circuit",
+  "jurisdiction": "FS",
+  "short": "Judicial Council of The Seventh Circuit"
+ },
+ "judcoun8": {
+  "full": "Judicial Council of The Eighth Circuit",
+  "jurisdiction": "FS",
+  "short": "Judicial Council of The Eighth Circuit"
+ },
+ "judcoun9": {
+  "full": "Judicial Council of The Ninth Circuit",
+  "jurisdiction": "FS",
+  "short": "Judicial Council of The Ninth Circuit"
+ },
+ "judcoundc": {
+  "full": "Judicial Council of the District of Columbia Circuit",
+  "jurisdiction": "FS",
+  "short": "Judicial Council of the District of Columbia Circuit"
+ },
+ "ksd": {
+  "full": "District Court, D. Kansas",
+  "jurisdiction": "FD",
+  "short": "D. Kansas"
+ },
+ "kyd": {
+  "full": "District Court, D. Kentucky",
+  "jurisdiction": "FD",
+  "short": "D. Kentucky"
+ },
+ "kyed": {
+  "full": "District Court, E.D. Kentucky",
+  "jurisdiction": "FD",
+  "short": "E.D. Kentucky"
+ },
+ "kywd": {
+  "full": "District Court, W.D. Kentucky",
+  "jurisdiction": "FD",
+  "short": "W.D. Kentucky"
+ },
+ "lad": {
+  "full": "District Court, D. Louisiana",
+  "jurisdiction": "FD",
+  "short": "D. Louisiana"
+ },
+ "laed": {
+  "full": "District Court, E.D. Louisiana",
+  "jurisdiction": "FD",
+  "short": "E.D. Louisiana"
+ },
+ "lamd": {
+  "full": "District Court, M.D. Louisiana",
+  "jurisdiction": "FD",
+  "short": "M.D. Louisiana"
+ },
+ "lawd": {
+  "full": "District Court, W.D. Louisiana",
+  "jurisdiction": "FD",
+  "short": "W.D. Louisiana"
+ },
+ "mad": {
+  "full": "District Court, D. Massachusetts",
+  "jurisdiction": "FD",
+  "short": "D. Massachusetts"
+ },
+ "mdd": {
+  "full": "District Court, D. Maryland",
+  "jurisdiction": "FD",
+  "short": "D. Maryland"
+ },
+ "med": {
+  "full": "District Court, D. Maine",
+  "jurisdiction": "FD",
+  "short": "D. Maine"
+ },
+ "michd": {
+  "full": "District Court, D. Michigan",
+  "jurisdiction": "FD",
+  "short": "D. Michigan"
+ },
+ "mied": {
+  "full": "District Court, E.D. Michigan",
+  "jurisdiction": "FD",
+  "short": "E.D. Michigan"
+ },
+ "missd": {
+  "full": "District Court, D. Mississippi",
+  "jurisdiction": "FD",
+  "short": "D. Mississippi"
+ },
+ "miwd": {
+  "full": "District Court, W.D. Michigan",
+  "jurisdiction": "FD",
+  "short": "W.D. Michigan"
+ },
+ "mnd": {
+  "full": "District Court, D. Minnesota",
+  "jurisdiction": "FD",
+  "short": "D. Minnesota"
+ },
+ "mod": {
+  "full": "District Court, D. Missouri",
+  "jurisdiction": "FD",
+  "short": "D. Missouri"
+ },
+ "moed": {
+  "full": "District Court, E.D. Missouri",
+  "jurisdiction": "FD",
+  "short": "E.D. Missouri"
+ },
+ "mowd": {
+  "full": "District Court, W.D. Missouri",
+  "jurisdiction": "FD",
+  "short": "W.D. Missouri"
+ },
+ "msnd": {
+  "full": "District Court, N.D. Mississippi",
+  "jurisdiction": "FD",
+  "short": "N.D. Mississippi"
+ },
+ "mspb": {
+  "full": "Merit Systems Protection Board",
+  "jurisdiction": "FS",
+  "short": "Merit Systems Protection Board"
+ },
+ "mssd": {
+  "full": "District Court, S.D. Mississippi",
+  "jurisdiction": "FD",
+  "short": "S.D. Mississippi"
+ },
+ "mtd": {
+  "full": "District Court, D. Montana",
+  "jurisdiction": "FD",
+  "short": "D. Montana"
+ },
+ "ncd": {
+  "full": "District Court, D. North Carolina",
+  "jurisdiction": "FD",
+  "short": "D. North Carolina"
+ },
+ "nced": {
+  "full": "District Court, E.D. North Carolina",
+  "jurisdiction": "FD",
+  "short": "E.D. North Carolina"
+ },
+ "ncmd": {
+  "full": "District Court, M.D. North Carolina",
+  "jurisdiction": "FD",
+  "short": "M.D. North Carolina"
+ },
+ "ncwd": {
+  "full": "District Court, W.D. North Carolina",
+  "jurisdiction": "FD",
+  "short": "W.D. North Carolina"
+ },
+ "ndd": {
+  "full": "District Court, D. North Dakota",
+  "jurisdiction": "FD",
+  "short": "D. North Dakota"
+ },
+ "ned": {
+  "full": "District Court, D. Nebraska",
+  "jurisdiction": "FD",
+  "short": "D. Nebraska"
+ },
+ "nhd": {
+  "full": "District Court, D. New Hampshire",
+  "jurisdiction": "FD",
+  "short": "D. New Hampshire"
+ },
+ "njd": {
+  "full": "District Court, D. New Jersey",
+  "jurisdiction": "FD",
+  "short": "D. New Jersey"
+ },
+ "nmd": {
+  "full": "District Court, D. New Mexico",
+  "jurisdiction": "FD",
+  "short": "D. New Mexico"
+ },
+ "nmid": {
+  "full": "District Court, Northern Mariana Islands",
+  "jurisdiction": "FD",
+  "short": "Northern Mariana Islands"
+ },
+ "nvd": {
+  "full": "District Court, D. Nevada",
+  "jurisdiction": "FD",
+  "short": "D. Nevada"
+ },
+ "nyd": {
+  "full": "District Court, D. New York",
+  "jurisdiction": "FD",
+  "short": "D. New York"
+ },
+ "nyed": {
+  "full": "District Court, E.D. New York",
+  "jurisdiction": "FD",
+  "short": "E.D. New York"
+ },
+ "nynd": {
+  "full": "District Court, N.D. New York",
+  "jurisdiction": "FD",
+  "short": "N.D. New York"
+ },
+ "nysd": {
+  "full": "District Court, S.D. New York",
+  "jurisdiction": "FD",
+  "short": "S.D. New York"
+ },
+ "nywd": {
+  "full": "District Court, W.D. New York",
+  "jurisdiction": "FD",
+  "short": "W.D. New York"
+ },
+ "ohiod": {
+  "full": "District Court, D. Ohio",
+  "jurisdiction": "FD",
+  "short": "D. Ohio"
+ },
+ "ohnd": {
+  "full": "District Court, N.D. Ohio",
+  "jurisdiction": "FD",
+  "short": "N.D. Ohio"
+ },
+ "ohsd": {
+  "full": "District Court, S.D. Ohio",
+  "jurisdiction": "FD",
+  "short": "S.D. Ohio"
+ },
+ "okd": {
+  "full": "United States District Court for the District of Oklahoma",
+  "jurisdiction": "FD",
+  "short": "United States District Court for the District of Oklahoma"
+ },
+ "oked": {
+  "full": "District Court, E.D. Oklahoma",
+  "jurisdiction": "FD",
+  "short": "E.D. Oklahoma"
+ },
+ "oknd": {
+  "full": "District Court, N.D. Oklahoma",
+  "jurisdiction": "FD",
+  "short": "N.D. Oklahoma"
+ },
+ "okwd": {
+  "full": "District Court, W.D. Oklahoma",
+  "jurisdiction": "FD",
+  "short": "W.D. Oklahoma"
+ },
+ "olc": {
+  "full": "Department of Justice Office of Legal Counsel",
+  "jurisdiction": "FS",
+  "short": "Office of Legal Counsel"
+ },
+ "ord": {
+  "full": "District Court, D. Oregon",
+  "jurisdiction": "FD",
+  "short": "D. Oregon"
+ },
+ "orld": {
+  "full": "District Court, Orleans",
+  "jurisdiction": "FD",
+  "short": "Orleans District Court"
+ },
+ "padeptjust": {
+  "full": "Pennsylvania Department of Justice",
+  "jurisdiction": "FS",
+  "short": "Pennsylvania Department of Justice"
+ },
+ "paed": {
+  "full": "District Court, E.D. Pennsylvania",
+  "jurisdiction": "FD",
+  "short": "E.D. Pennsylvania"
+ },
+ "pamd": {
+  "full": "District Court, M.D. Pennsylvania",
+  "jurisdiction": "FD",
+  "short": "M.D. Pennsylvania"
+ },
+ "pawd": {
+  "full": "District Court, W.D. Pennsylvania",
+  "jurisdiction": "FD",
+  "short": "W.D. Pennsylvania"
+ },
+ "pennsylvaniad": {
+  "full": "District Court, D. Pennsylvania",
+  "jurisdiction": "FD",
+  "short": "D. Pennsylvania"
+ },
+ "philadeptjust": {
+  "full": "Philadelphia Department of Justice",
+  "jurisdiction": "FS",
+  "short": "Philadelphia Department of Justice"
+ },
+ "prd": {
+  "full": "District Court, D. Puerto Rico",
+  "jurisdiction": "FD",
+  "short": "D. Puerto Rico"
+ },
+ "ptab": {
+  "full": "Patent Trial and Appeal Board",
+  "jurisdiction": "FS",
+  "short": "Patent Trial and Appeal Board"
+ },
+ "reglrailreorgct": {
+  "full": "Special Court under the Regional Rail Reorganization Act",
+  "jurisdiction": "FS",
+  "short": "Special Court under the Regional Rail Reorganization Act"
+ },
+ "rid": {
+  "full": "District Court, D. Rhode Island",
+  "jurisdiction": "FD",
+  "short": "D. Rhode Island"
+ },
+ "scd": {
+  "full": "District Court, D. South Carolina",
+  "jurisdiction": "FD",
+  "short": "D. South Carolina"
+ },
+ "scotus": {
+  "full": "Supreme Court of the United States",
+  "jurisdiction": "F",
+  "short": "Supreme Court"
+ },
+ "sdd": {
+  "full": "District Court, D. South Dakota",
+  "jurisdiction": "FD",
+  "short": "D. South Dakota"
+ },
+ "southcarolinaed": {
+  "full": "District Court, E.D. South Carolina",
+  "jurisdiction": "FD",
+  "short": "E.D. South Carolina"
+ },
+ "southcarolinawd": {
+  "full": "District Court, W.D. South Carolina",
+  "jurisdiction": "FD",
+  "short": "W.D. South Carolina"
+ },
+ "superctsdfla": {
+  "full": "Superior Court, S. D. Florida",
+  "jurisdiction": "FD",
+  "short": "Superior Court, S. D. Florida"
+ },
+ "tax": {
+  "full": "United States Tax Court",
+  "jurisdiction": "FS",
+  "short": "U.S. Tax Court"
+ },
+ "tecoa": {
+  "full": "Temporary Emergency Court of Appeals",
+  "jurisdiction": "FS",
+  "short": "Temporary Emergency Court of Appeals"
+ },
+ "tennessed": {
+  "full": "District Court, D. Tennessee",
+  "jurisdiction": "FD",
+  "short": "D. Tennessee"
+ },
+ "texd": {
+  "full": "District Court, D. Texas",
+  "jurisdiction": "FD",
+  "short": "D. Texas"
+ },
+ "tned": {
+  "full": "District Court, E.D. Tennessee",
+  "jurisdiction": "FD",
+  "short": "E.D. Tennessee"
+ },
+ "tnmd": {
+  "full": "District Court, M.D. Tennessee",
+  "jurisdiction": "FD",
+  "short": "M.D. Tennessee"
+ },
+ "tnwd": {
+  "full": "District Court, W.D. Tennessee",
+  "jurisdiction": "FD",
+  "short": "W.D. Tennessee"
+ },
+ "ttab": {
+  "full": "Trademark Trial and Appeal Board",
+  "jurisdiction": "FS",
+  "short": "Trademark Trial and Appeal Board"
+ },
+ "txed": {
+  "full": "District Court, E.D. Texas",
+  "jurisdiction": "FD",
+  "short": "E.D. Texas"
+ },
+ "txnd": {
+  "full": "District Court, N.D. Texas",
+  "jurisdiction": "FD",
+  "short": "N.D. Texas"
+ },
+ "txsd": {
+  "full": "District Court, S.D. Texas",
+  "jurisdiction": "FD",
+  "short": "S.D. Texas"
+ },
+ "txwd": {
+  "full": "District Court, W.D. Texas",
+  "jurisdiction": "FD",
+  "short": "W.D. Texas"
+ },
+ "usberlinct": {
+  "full": " United States Court of Berlin",
+  "jurisdiction": "FS",
+  "short": "United States Court of Berlin"
+ },
+ "uscfc": {
+  "full": "United States Court of Federal Claims",
+  "jurisdiction": "FS",
+  "short": "Federal Claims"
+ },
+ "uscirct": {
+  "full": "United States Circuit Court",
+  "jurisdiction": "F",
+  "short": "U.S. Circuit Court"
+ },
+ "usdistct": {
+  "full": "United States District Court",
+  "jurisdiction": "FD",
+  "short": "U.S. District Court"
+ },
+ "usjudconfcomdis": {
+  "full": "United States Judicial Conference Committee on Judicial Conduct and Disability",
+  "jurisdiction": "FS",
+  "short": "United States Judicial Conference Committee on Judicial Conduct and Disability"
+ },
+ "uslandoffice": {
+  "full": "United States Land Office",
+  "jurisdiction": "FS",
+  "short": "United States Land Office"
+ },
+ "usprovctla": {
+  "full": "United States Provisional Court for the State of Louisiana",
+  "jurisdiction": "FS",
+  "short": "United States Provisional Court for the State of Louisiana"
+ },
+ "ussurveyor": {
+  "full": "United States Surveyor",
+  "jurisdiction": "FS",
+  "short": "United States Surveyor"
+ },
+ "utd": {
+  "full": "District Court, D. Utah",
+  "jurisdiction": "FD",
+  "short": "D. Utah"
+ },
+ "vad": {
+  "full": "District Court, D. Virginia",
+  "jurisdiction": "FD",
+  "short": "D. Virginia"
+ },
+ "vaed": {
+  "full": "District Court, E.D. Virginia",
+  "jurisdiction": "FD",
+  "short": "E.D. Virginia"
+ },
+ "vawd": {
+  "full": "District Court, W.D. Virginia",
+  "jurisdiction": "FD",
+  "short": "W.D. Virginia"
+ },
+ "vid": {
+  "full": "District Court, Virgin Islands",
+  "jurisdiction": "FD",
+  "short": "Virgin Islands"
+ },
+ "vtd": {
+  "full": "District Court, D. Vermont",
+  "jurisdiction": "FD",
+  "short": "D. Vermont"
+ },
+ "waed": {
+  "full": "District Court, E.D. Washington",
+  "jurisdiction": "FD",
+  "short": "E.D. Washington"
+ },
+ "washd": {
+  "full": "District Court, D. Washington",
+  "jurisdiction": "FD",
+  "short": "D. Washington"
+ },
+ "wawd": {
+  "full": "District Court, W.D. Washington",
+  "jurisdiction": "FD",
+  "short": "W.D. Washington"
+ },
+ "wied": {
+  "full": "District Court, E.D. Wisconsin",
+  "jurisdiction": "FD",
+  "short": "E.D. Wisconsin"
+ },
+ "wisd": {
+  "full": "District Court, D. Wisconsin",
+  "jurisdiction": "FD",
+  "short": "D. Wisconsin"
+ },
+ "wiwd": {
+  "full": "District Court, W.D. Wisconsin",
+  "jurisdiction": "FD",
+  "short": "W.D. Wisconsin"
+ },
+ "wvad": {
+  "full": "District Court, D. West Virginia",
+  "jurisdiction": "FD",
+  "short": "D. West Virginia"
+ },
+ "wvnd": {
+  "full": "District Court, N.D. West Virginia",
+  "jurisdiction": "FD",
+  "short": "N.D. West Virginia"
+ },
+ "wvsd": {
+  "full": "District Court, S.D. West Virginia",
+  "jurisdiction": "FD",
+  "short": "S.D. West Virginia"
+ },
+ "wyd": {
+  "full": "District Court, D. Wyoming",
+  "jurisdiction": "FD",
+  "short": "D. Wyoming"
+ }
+}

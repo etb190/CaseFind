@@ -16,12 +16,15 @@ app = Flask(__name__, static_folder="dist")
 # ngrok Auth Token (override via NGROK_AUTH_TOKEN environment variable)
 NGROK_AUTH_TOKEN = os.environ.get("NGROK_AUTH_TOKEN", "3KFi44ps2pXYBx4QavTJzyypC7q_rzRMppJXteo4SVz2ob3L")
 
-# NVIDIA Nemotron concept-search filtering (override via environment variables).
-# Concept search = broad FTS candidate harvest + LLM relevance filtering, so a
-# phrase like "there is no standing absent injury" also matches opinions that
-# express the idea in different words. NOTE: treat this key as a secret - prefer
-# setting NVIDIA_API_KEY in the environment (e.g. Kaggle Secrets) and rotating
-# it periodically.
+# Concept search = broad retrieval candidate harvest (phrase / AND / OR / title
+# passes). Nemotron reranking is optional and disabled by default: the endpoint
+# returns the retrieval results without any LLM filtering or extra latency.
+CONCEPT_USE_NEMOTRON = os.environ.get("CONCEPT_USE_NEMOTRON", "0").strip().lower() in (
+    "1", "true", "yes", "on")
+
+# NVIDIA Nemotron concept-search reranking (only used when CONCEPT_USE_NEMOTRON
+# is enabled). NOTE: treat this key as a secret - prefer setting NVIDIA_API_KEY
+# in the environment (e.g. Kaggle Secrets) and rotating it periodically.
 NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY", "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")
 NVIDIA_BASE_URL = os.environ.get("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1")
 NEMOTRON_MODEL = os.environ.get("NEMOTRON_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
@@ -141,11 +144,13 @@ def add_cors_headers(response):
 
 @app.route("/api/features")
 def features():
-    # Concept search (FTS candidates + NVIDIA Nemotron relevance filtering)
-    # is available whenever an API key is configured.
+    # Concept retrieval is always available. Nemotron reranking is opt-in and
+    # only advertised when both the flag and an API key are configured.
+    nemotron = CONCEPT_USE_NEMOTRON and bool(NVIDIA_API_KEY)
     return jsonify({
-        "semantic": bool(NVIDIA_API_KEY),
-        "model": NEMOTRON_MODEL if NVIDIA_API_KEY else None,
+        "semantic": True,
+        "mode": "nemotron" if nemotron else "retrieval",
+        "model": NEMOTRON_MODEL if nemotron else None,
     })
 
 @app.route("/api/courts")
@@ -289,10 +294,12 @@ def _names_fts_ready(conn):
 def _check_canonical(conn):
     """True when court_type values match the canonical ingest mapping: no
     SCOTUS rows hidden under another type, and the F/SCOTUS slices contain
-    exactly the appeals + SCOTUS courts. When canonical, court filters are
-    single-column seeks (instant via the composite court_type/date index);
-    otherwise the tolerant OR forms are kept. A false negative only keeps
-    the slow-but-correct path, so failure here is safe."""
+    exactly the appeals + SCOTUS courts. Court ids may use the canonical
+    short form (ca9) or a prefixed docketx form (fed-appellate-ca9); both are
+    accepted so filters can use plain court_type equality. When canonical,
+    court filters are single-column seeks (instant via the composite
+    court_type/date index); otherwise the tolerant OR forms are kept. A false
+    negative only keeps the slow-but-correct path, so failure here is safe."""
     try:
         if conn.execute(
             "SELECT 1 FROM cases WHERE court = 'scotus' AND COALESCE(court_type, '') <> 'SCOTUS' LIMIT 1"
@@ -300,11 +307,23 @@ def _check_canonical(conn):
             return False
         appellate = "','".join(["scotus", "ca1", "ca2", "ca3", "ca4", "ca5", "ca6", "ca7",
                                 "ca8", "ca9", "ca10", "ca11", "cadc", "cafc"])
+        appellate_court = (
+            f"court IN ('{appellate}') OR court = 'us-scotus' "
+            "OR court LIKE 'fed-appellate-%'"
+        )
         n_type = conn.execute(
             "SELECT COUNT(*) FROM cases WHERE court_type IN ('F', 'SCOTUS')").fetchone()[0]
         n_court = conn.execute(
-            f"SELECT COUNT(*) FROM cases WHERE court IN ('{appellate}')").fetchone()[0]
-        return n_type == n_court
+            f"SELECT COUNT(*) FROM cases WHERE {appellate_court}").fetchone()[0]
+        if n_type != n_court:
+            return False
+        # Every F/SCOTUS row must point at an appellate/SCOTUS court id, which
+        # catches databases that stored district cases under court_type 'F'.
+        bad_row = conn.execute(
+            "SELECT 1 FROM cases WHERE court_type IN ('F', 'SCOTUS') "
+            f"AND NOT ({appellate_court}) LIMIT 1"
+        ).fetchone()
+        return bad_row is None
     except Exception:
         return False
 
@@ -768,7 +787,7 @@ def search():
     finally:
         conn.close()
 
-# ---------------- CONCEPT SEARCH (FTS candidates + Nemotron filter) ----------------
+# ---------------- CONCEPT SEARCH (retrieval + optional Nemotron filter) ----------------
 
 _SEM_CACHE = {}          # cache_key -> {"ts", "kept", "ai_ok", "note"}
 _SEM_LOCKS = {}
@@ -953,7 +972,8 @@ def _shape_concept_row(r, snippet, score, verdict, cite_col, cite_cnt_col, ctype
     return item
 
 def _concept_compute(conn, q, scope, court_type, year_from, year_to):
-    """Returns (kept_items, ai_ok, note). Broad FTS passes -> Nemotron verdicts."""
+    """Returns (items, ai_ok, note). Broad retrieval passes; optionally reranked
+    by Nemotron when CONCEPT_USE_NEMOTRON is enabled."""
     cols = [col[1] for col in conn.execute("PRAGMA table_info(cases)").fetchall()]
     if not cols:
         return [], False, "Database schema unreadable."
@@ -1085,9 +1105,14 @@ def _concept_compute(conn, q, scope, court_type, year_from, year_to):
         return _shape_concept_row(r, (excerpts[r["id"]] or "")[:200] or None, None, None,
                                   cite_col, cite_cnt_col, ctype_col)
 
+    # Default path: return the retrieval candidates as-is. No LLM call, no
+    # reranking, no per-candidate verdicts.
+    if not CONCEPT_USE_NEMOTRON:
+        return [shape_unfiltered(r) for r in candidates], False, None
+
     if not NVIDIA_API_KEY:
         return [shape_unfiltered(r) for r in candidates], False, \
-            "AI filtering is not configured - showing unfiltered keyword candidates."
+            "AI filtering is not configured - showing unfiltered retrieval candidates."
 
     # Nemotron filtering, in parallel batches.
     batches = [id_list[i:i + CONCEPT_BATCH_SIZE]
@@ -1127,7 +1152,7 @@ def _concept_compute(conn, q, scope, court_type, year_from, year_to):
 
     if not verdicts:
         return [shape_unfiltered(r) for r in candidates], False, \
-            "AI filter is unavailable right now - showing unfiltered keyword candidates."
+            "AI reranking is unavailable right now - showing unfiltered retrieval candidates."
 
     note = None
     if failed:
@@ -1158,8 +1183,9 @@ def _concept_compute(conn, q, scope, court_type, year_from, year_to):
 
 @app.route("/api/semantic")
 def semantic_search():
-    """Concept search: broad FTS candidate harvest, filtered and ranked by
-    NVIDIA Nemotron so results match the idea even when worded differently."""
+    """Concept search: broad retrieval candidate harvest. Nemotron reranking is
+    applied only when CONCEPT_USE_NEMOTRON is enabled; by default the retrieval
+    results are returned unchanged."""
     t0 = time.time()
     q = request.args.get("q", "").strip()
     scope = request.args.get("scope", "text").strip().lower()  # accepted; candidates cover text+name
@@ -1173,9 +1199,9 @@ def semantic_search():
     page_size = 20
 
     base = {"page": page, "page_size": page_size}
-    if not NVIDIA_API_KEY:
+    if CONCEPT_USE_NEMOTRON and not NVIDIA_API_KEY:
         return jsonify({**base, "total": 0, "results": [], "ai_filtered": False,
-                        "note": "AI concept search is not configured (missing NVIDIA_API_KEY)."})
+                        "note": "AI reranking is not configured (missing NVIDIA_API_KEY)."})
     if not q or not os.path.exists(DB_PATH):
         return jsonify({**base, "total": 0, "results": [], "ai_filtered": False})
 
@@ -1211,6 +1237,7 @@ def semantic_search():
         "results": kept[start:start + page_size],
         "ai_filtered": meta["ai_ok"],
         "model": NEMOTRON_MODEL if meta["ai_ok"] else None,
+        "mode": "nemotron" if meta["ai_ok"] else "retrieval",
         "note": meta.get("note"),
         "took_ms": int((time.time() - t0) * 1000),
     })

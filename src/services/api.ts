@@ -11,13 +11,21 @@ export interface SearchQueryParams {
 }
 
 const SERVER_ERROR_MESSAGE = "Couldn't reach the server. Try again.";
+// Optional remote backend (e.g. a Kaggle notebook tunnel). Empty = same origin,
+// which is what `npm run dev` (proxy) and the Flask-served build use.
+const API_BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/+$/, "");
+
+function apiUrl(path: string): string {
+  return API_BASE + path;
+}
 const DEFAULT_HEADERS: Record<string, string> = {
   "Accept": "application/json",
   "ngrok-skip-browser-warning": "true",
 };
 const FETCH_TIMEOUT_MS = 60000;
-// Concept search harvests candidates and runs NVIDIA Nemotron batches, so it
-// legitimately takes longer than a keyword search.
+// Concept search harvests candidates across several retrieval passes, so allow
+// a little more time than a plain keyword search. Nemotron reranking is off by
+// default; if it is enabled server-side this timeout still covers it.
 const CONCEPT_TIMEOUT_MS = 180000;
 
 function buildSearchParams(params: SearchQueryParams): string {
@@ -68,7 +76,7 @@ export async function fetchSearch(
 ): Promise<SearchResponse> {
   const queryString = buildSearchParams(params);
   const endpoint = isConcept ? "/api/semantic" : "/api/search";
-  const url = queryString ? (endpoint + "?" + queryString) : endpoint;
+  const url = apiUrl(queryString ? (endpoint + "?" + queryString) : endpoint);
 
   try {
     const res = await fetchWithTimeout(url, isConcept ? CONCEPT_TIMEOUT_MS : FETCH_TIMEOUT_MS);
@@ -86,7 +94,7 @@ export async function fetchSearch(
 }
 
 export async function fetchCase(id: string | number): Promise<CaseRecord> {
-  const url = "/api/case/" + encodeURIComponent(String(id));
+  const url = apiUrl("/api/case/" + encodeURIComponent(String(id)));
   try {
     const res = await fetchWithTimeout(url);
     if (res.status === 404) {
@@ -106,7 +114,7 @@ export async function fetchCase(id: string | number): Promise<CaseRecord> {
 }
 
 export async function fetchCourts(): Promise<CourtOption[]> {
-  const url = "/api/courts";
+  const url = apiUrl("/api/courts");
   try {
     const res = await fetchWithTimeout(url, 8000);
     if (!res.ok) {
@@ -120,7 +128,7 @@ export async function fetchCourts(): Promise<CourtOption[]> {
 }
 
 export async function fetchFeatures(): Promise<FeaturesResponse> {
-  const url = "/api/features";
+  const url = apiUrl("/api/features");
   try {
     const res = await fetchWithTimeout(url, 5000);
     if (!res.ok) {

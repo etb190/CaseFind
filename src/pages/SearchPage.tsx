@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useRouter } from '../context/RouterContext';
 import { fetchSearch, fetchCourts, fetchFeatures } from '../services/api';
 import { makeSearchKey, getCachedSearch, putSearchCache, saveScrollPos, restoreScrollPos } from '../services/searchCache';
+import { courtDisplayName } from '../services/courtNames';
 import { SearchResponse, SearchResultItem, CourtOption } from '../types';
 import { CourtSelect, ScopeSelect, COURT_TYPE_LABELS, SearchScope } from '../components/Filters';
 import { Search, ChevronLeft, ChevronRight, AlertCircle, RefreshCw, Scale, ArrowUpRight, Sparkles } from 'lucide-react';
@@ -41,7 +42,9 @@ export const SearchPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Concept mode = Nemotron AI filtering on top of broad keyword candidates.
+  // Concept mode = broad retrieval over opinion text. Nemotron reranking is
+  // optional on the backend and off by default, so this shows the retrieval
+  // results without an extra AI filtering pass.
   // Falls back to keyword mode when the feature is off or the query is empty.
   const isConcept = searchMode === 'concept' && semanticSupported && !!q.trim();
 
@@ -372,7 +375,7 @@ export const SearchPage: React.FC = () => {
             {isLoading ? (
               <span>
                 {isConcept
-                  ? 'Harvesting candidates and filtering with Nemotron AI…'
+                  ? 'Searching concept matches…'
                   : 'Searching federal opinions...'}
               </span>
             ) : data ? (
@@ -454,7 +457,7 @@ export const SearchPage: React.FC = () => {
             </h3>
             <p className="text-sm text-stone-500 dark:text-stone-400 max-w-md mx-auto font-interface mb-4">
               {isConcept
-                ? 'After AI filtering, no candidate opinion substantively addressed this concept. Try broader wording, or switch to Keyword mode to see the raw matches.'
+                ? 'No opinion text matched this concept closely enough. Try broader wording, or switch to Keyword mode for exact term matching.'
                 : "We couldn't find any opinions matching your search criteria. Try broadening your keywords or clearing filters."}
             </p>
             {selectedCourt && (
@@ -522,7 +525,7 @@ export const SearchPage: React.FC = () => {
                     {/* Metadata Strip: Clean unboxed metadata with typographic separators */}
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500 dark:text-stone-400 font-interface mb-3">
                       <span className="font-medium text-stone-700 dark:text-stone-300">
-                        {c.court}
+                        {courtDisplayName(c.court)}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>

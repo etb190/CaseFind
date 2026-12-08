@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useRouter } from '../context/RouterContext';
 import { fetchCase } from '../services/api';
+import { courtDisplayName } from '../services/courtNames';
 import { CaseRecord } from '../types';
 import { ArrowLeft, Copy, Check, Printer, AlertCircle, RefreshCw } from 'lucide-react';
 
@@ -263,7 +264,7 @@ export const CasePage: React.FC = () => {
                 Court
               </span>
               <span className="font-semibold text-stone-800 dark:text-stone-200 text-sm">
-                {caseData.court}
+                {courtDisplayName(caseData.court)}
               </span>
             </div>
 
