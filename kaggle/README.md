@@ -1,8 +1,12 @@
 # Kaggle backend control
 
 `CaseFindServer.ipynb` is the one-cell backend: finds `cases_all.db` under
-`/kaggle/input`, clones this repo, starts Flask on :8001 and an ngrok tunnel,
+`/kaggle/input`, clones this repo, starts Flask on :8001, opens a public tunnel
+(ngrok if the token is valid, otherwise a token-free Cloudflare quick tunnel),
 prints `PUBLIC URL`, then blocks to keep the session alive.
+
+The notebook skips the cold `COUNT(*) FROM cases` at startup: on the 28 GB
+database over the Kaggle input mount that single query added ~18 minutes.
 
 `kernel-metadata.json` points at the existing Kaggle notebook, so pushing
 updates that notebook and starts a batch run the API can monitor.
