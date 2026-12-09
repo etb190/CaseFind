@@ -11,8 +11,9 @@ export interface SearchQueryParams {
 }
 
 const SERVER_ERROR_MESSAGE = "Couldn't reach the server. Try again.";
-// Optional remote backend (e.g. a Kaggle notebook tunnel). Empty = same origin,
-// which is what `npm run dev` (proxy) and the Flask-served build use.
+// Optional absolute backend URL. Empty = same origin, which works when the
+// static build and the API share a host; `npm run dev` proxies /api/* to
+// VITE_API_TARGET instead.
 const API_BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/+$/, "");
 
 function apiUrl(path: string): string {

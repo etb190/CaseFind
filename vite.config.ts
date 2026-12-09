@@ -1,9 +1,10 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, process.cwd(), '');
   return {
     plugins: [react(), tailwindcss()],
     resolve: {
@@ -14,9 +15,9 @@ export default defineConfig(() => {
     server: {
       proxy: {
         '/api': {
-          // Point at a remote backend (e.g. Kaggle + ngrok) with:
-          //   VITE_API_TARGET=https://xxxx.ngrok-free.app npm run dev
-          target: process.env.VITE_API_TARGET || 'http://localhost:8001',
+          // Point the dev server at the CaseFind API:
+          //   VITE_API_TARGET=https://api.example.com npm run dev
+          target: env.VITE_API_TARGET || 'http://localhost:8001',
           changeOrigin: true,
           secure: false,
           headers: {
